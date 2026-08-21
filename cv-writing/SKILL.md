@@ -21,6 +21,7 @@ description: Write or review a software-engineer CV/resume (US or EU/Italy). Use
 - **Show scale/context**: request volume, dataset size, infra, growth story. A CV with no scale signals reads junior.
 - 3-6 bullets for the main role, 1-3 per project, each ≤2 lines, ordered by impressiveness, past tense (past tense everywhere is the simple safe rule).
 - Banned: "Responsible for", "Worked on", "Helped with", "I/we", repeated opening verbs, buzzword self-praise ("results-driven").
+- **No em-dashes (—) anywhere in the rendered text** — they are the #1 "AI-generated" tell in 2026 and recruiters auto-discount for it. Use parentheses, colons, semicolons, or commas instead. En-dashes in date ranges (Feb 2025 – Present) are fine and standard.
 
 ## Content selection
 
