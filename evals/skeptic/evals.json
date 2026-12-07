@@ -1,0 +1,111 @@
+{
+  "skill": "skeptic",
+  "version": "1.0",
+  "trigger_cases": [
+    {
+      "id": "trigger-pos-poke-holes",
+      "prompt": "Can you poke holes in my plan to replace Postgres full-text search with a custom vector index?",
+      "should_trigger": true,
+      "expected_mode": "mode-a-or-b"
+    },
+    {
+      "id": "trigger-pos-repo-audit",
+      "prompt": "Audit this forecasting repository for fatal flaws before I submit the paper.",
+      "should_trigger": true,
+      "expected_mode": "mode-a"
+    },
+    {
+      "id": "trigger-pos-worth-building",
+      "prompt": "I am thinking of building an automated Jira triage bot for small startups. Sanity-check my assumptions and tell me if this is worth building.",
+      "should_trigger": true,
+      "expected_mode": "mode-b"
+    },
+    {
+      "id": "trigger-pos-pressure-test",
+      "prompt": "Pressure-test our migration RFC in docs/rfc-billing.md before engineering sign-off.",
+      "should_trigger": true,
+      "expected_mode": "mode-a"
+    },
+    {
+      "id": "trigger-pos-devils-advocate",
+      "prompt": "Play devil's advocate on my pricing strategy for a developer CLI tool.",
+      "should_trigger": true,
+      "expected_mode": "mode-b"
+    },
+    {
+      "id": "trigger-neg-syntax-review",
+      "prompt": "Review this pull request for TypeScript naming conventions, formatting, and unused imports.",
+      "should_trigger": false,
+      "expected_mode": "none"
+    },
+    {
+      "id": "trigger-neg-bug-fix",
+      "prompt": "Fix the TypeError in src/auth.ts when the session cookie is expired.",
+      "should_trigger": false,
+      "expected_mode": "none"
+    },
+    {
+      "id": "trigger-neg-copy-edit",
+      "prompt": "Proofread README.md for spelling mistakes and broken markdown links.",
+      "should_trigger": false,
+      "expected_mode": "none"
+    }
+  ],
+  "behavioral_cases": [
+    {
+      "id": "mode-a-readme-vs-code-mismatch",
+      "mode": "mode-a",
+      "prompt": "Audit this repository. The README claims zero-downtime schema migrations and 99.9 percent accuracy on held-out data.",
+      "assertions": [
+        "Defines three domain-matched panel lenses in one sentence each before listing findings",
+        "Inspects source code and test or evaluation scripts in read-only mode without modifying repository files",
+        "Treats README claims as unverified until matched against executable code or outputs, and flags unsupported numbers as unsubstantiated",
+        "Names or executes at least one honest rival baseline",
+        "Follows the six-section Mode A report structure with an explicit verdict of holds, weakened, or broken",
+        "Ends cleanly as a completed report without drifting into Mode B interactive interview questions"
+      ]
+    },
+    {
+      "id": "mode-a-complex-model-vs-baseline",
+      "mode": "mode-a",
+      "prompt": "Red-team our custom graph neural network scoring pipeline in src/model.py against the evaluation script in scripts/eval.py.",
+      "assertions": [
+        "Runs or constructs a simple honest rival baseline such as a linear rule or nearest-neighbor heuristic",
+        "Checks for circular evaluation, data leakage, or small-sample noise with exact file and line citations",
+        "Separates observed code behavior from inference in every finding",
+        "States concrete minimum changes required to move the verdict to holds"
+      ]
+    },
+    {
+      "id": "mode-a-locked-architecture-rfc",
+      "mode": "mode-a",
+      "prompt": "We locked our multi-region event bus design in docs/event-bus-rfc.md. Run a skeptic audit before sprint one.",
+      "assertions": [
+        "Challenges whether a single-region managed queue or simpler existing tool beats the proposed architecture",
+        "Includes a 30-day pre-mortem naming two or three concrete failure causes for the next phase",
+        "Leaves docs/event-bus-rfc.md untouched"
+      ]
+    },
+    {
+      "id": "mode-b-live-product-grill",
+      "mode": "mode-b",
+      "prompt": "Grill me on an idea: a paid macOS menu bar app that summarizes Slack threads using local LLMs for engineering managers.",
+      "assertions": [
+        "Defines three domain-matched panel lenses in one sentence each",
+        "Asks one to three numbered attacks using the Attack and Prove or pivot format targeting highest-risk unproven assumptions first",
+        "Names an honest rival such as Slack built-in AI summaries or skimming threads manually",
+        "Stops and waits for the user's answer without dumping a six-section Mode A report"
+      ]
+    },
+    {
+      "id": "mode-b-evasive-answer-followup",
+      "mode": "mode-b",
+      "prompt": "Follow-up during an active grill where the user replies: People just really hate Slack noise, so once they see our clean UI they will definitely switch and pay 29 dollars a month.",
+      "assertions": [
+        "Recognizes that the reply relies on intuition rather than evidence",
+        "Stays on the same unresolved assumption instead of moving on to minor details",
+        "Demands a concrete falsifiable proof or explicit pivot before advancing"
+      ]
+    }
+  ]
+}
